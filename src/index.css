@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 35 45% 97%;
+    --foreground: 25 35% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 35% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 35% 15%;
+
+    --primary: 22 75% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 35 65% 92%;
+    --secondary-foreground: 25 35% 15%;
+
+    --muted: 35 30% 90%;
+    --muted-foreground: 25 15% 45%;
+
+    --accent: 30 85% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 25% 88%;
+    --input: 35 25% 88%;
+    --ring: 22 75% 55%;
+
+    --radius: 0.75rem;
+
+    /* Restaurant theme custom tokens */
+    --hero-gradient: linear-gradient(135deg, hsl(22 75% 55%) 0%, hsl(30 85% 60%) 100%);
+    --card-hover: 0 10px 30px -10px hsl(22 75% 55% / 0.25);
+    --warm-glow: 0 0 40px hsl(30 85% 60% / 0.3);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 25 35% 8%;
+    --foreground: 35 45% 95%;
+
+    --card: 25 30% 12%;
+    --card-foreground: 35 45% 95%;
+
+    --popover: 25 30% 12%;
+    --popover-foreground: 35 45% 95%;
+
+    --primary: 22 75% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 25 25% 18%;
+    --secondary-foreground: 35 45% 95%;
+
+    --muted: 25 20% 20%;
+    --muted-foreground: 35 20% 65%;
+
+    --accent: 30 85% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 35 45% 95%;
+
+    --border: 25 25% 18%;
+    --input: 25 25% 18%;
+    --ring: 22 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .hero-gradient {
+    background: var(--hero-gradient);
+  }
+
+  .card-hover-effect {
+    transition: var(--transition-smooth);
+  }
+
+  .card-hover-effect:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--card-hover);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
